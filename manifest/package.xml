@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LAMS components only (the Dreamhouse sample app is left out). Check every name against your org before retrieving. -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Employee__c</members>
+        <members>Leave_Type__c</members>
+        <members>Leave_Balance__c</members>
+        <members>Leave_Application__c</members>
+        <members>Holiday__c</members>
+        <members>Attendance__c</members>
+        <members>Attendance_Settings__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>AttendanceBatch</members>
+        <members>AttendanceController</members>
+        <members>AttendanceService</members>
+        <members>AttendanceTriggerHandler</members>
+        <members>AttendanceTest</members>
+        <members>EmployeeManagerService</members>
+        <members>LamsTestFactory</members>
+        <members>LeaveApplicationController</members>
+        <members>LeaveApplicationControllerTest</members>
+        <members>LeaveApplicationService</members>
+        <members>LeaveApplicationTest</members>
+        <members>LeaveApplicationTriggerHandler</members>
+        <members>LeaveBalanceService</members>
+        <members>LeaveDashboardController</members>
+        <members>LeaveLwcControllerTest</members>
+        <members>ManagerApprovalController</members>
+        <!-- add any other Week 1/2 class, e.g. your Employee test class -->
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>AttendanceTrigger</members>
+        <members>EmployeeTrigger</members>
+        <members>LeaveApplicationTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>attendanceDashboard</members>
+        <members>employeeLeaveDashboard</members>
+        <members>leaveApplicationForm</members>
+        <members>managerApprovalDashboard</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>LAMS_Employee</members>
+        <members>LAMS_Manager</members>
+        <members>LAMS_HR_Admin</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>LAMS_Manager_Access</members>
+        <name>PermissionSetGroup</name>
+    </types>
+    <types>
+        <members>Edit_Attendance</members>
+        <members>Cancel_Approved_Leave</members>
+        <name>CustomPermission</name>
+    </types>
+    <types>
+        <!-- Object.ProcessName: copy the exact API name from Setup > Approval Processes -->
+        <members>Leave_Application__c.Leave_Manager_Approval</members>
+        <name>ApprovalProcess</name>
+    </types>
+    <types>
+    <members>LAMS_Notify_Employee_on_Decision_2</members>
+    <members>LAMS_Notify_Manager_on_New_Leave_Request</members>
+    <members>LAMS_Remind_Manager_of_Pending_Approvals</members>
+    <name>Flow</name>
+    </types>
+    <types>
+        <members>Employee__c</members>
+        <members>Leave_Type__c</members>
+        <members>Leave_Balance__c</members>
+        <members>Leave_Application__c</members>
+        <members>Holiday__c</members>
+        <members>Attendance__c</members>
+        <members>My_Leave</members>
+        <members>Team_Approvals</members>
+        <members>My_Attendance</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>My_Leave</members>
+        <members>Team_Approvals</members>
+        <members>My_Attendance</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Leave_Attendance_Management_System</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <!-- Object-Layout Name, as shown in Object Manager > Page Layouts -->
+        <members>Employee__c-Employee Layout (HR)</members>
+        <members>Leave_Type__c-Leave Type Layout (HR)</members>
+        <members>Leave_Balance__c-Leave Balance Layout (HR)</members>
+        <members>Leave_Application__c-Leave Application Layout</members>
+        <members>Holiday__c-Holiday Layout</members>
+        <members>Attendance__c-Attendance Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Leave_Application__c.Leave_Approved</members>
+        <members>Leave_Application__c.Leave_Rejected</members>
+        <name>WorkflowAlert</name>
+    </types>
+    <types>
+        <members>LAMS_Templates</members>
+        <members>LAMS_Templates/Leave_Approved</members>
+        <members>LAMS_Templates/Leave_Rejected</members>
+        <name>EmailTemplate</name>
+    </types>
+    <types>
+        <!-- folder first, then each report: Folder/Report_Unique_Name (check names in each report's Properties) -->
+        <members>LAMS_Reports</members>
+        <members>LAMS_Reports/Employee_Listing_bJK</members>
+<members>LAMS_Reports/Leave_Balance_Report_mIs</members>
+        <members>LAMS_Reports/Employee_Leave_Summary_7Ty</members>
+        <members>LAMS_Reports/Monthly_Leave_Report_3Tq</members>
+        <members>LAMS_Reports/Departmentwise_Leave_Analysis_jpM</members>
+        <members>LAMS_Reports/Attendance_Summary_1vG</members>
+        <members>LAMS_Reports/Active_Employees_dHL</members>
+        <members>LAMS_Reports/Employees_On_Leave_Today_Vsa</members>
+        <members>LAMS_Reports/Pending_Leave_Approvals_dbU</members>
+        <members>LAMS_Reports/Monthly_Attendance_Percentage_o5f</members>
+        <members>LAMS_Reports/Absenteeism_Trend_UaG</members>
+        <name>Report</name>
+    </types>
+    <types>
+    <members>LAMSDashboards</members>
+    <members>LAMSDashboards/btYCSzqBiFAglmBveBnKnMZMLGDZtO</members>
+    <name>Dashboard</name>
+</types>
+    <version>62.0</version>
+</Package>

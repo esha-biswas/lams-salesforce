@@ -1,0 +1,13 @@
+.missing-box {
+    background: #fef1ee;
+    border-color: #ea001e;
+}
+.missing-day {
+    display: inline-block;
+    margin: 0.25rem 0.25rem 0 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: 1rem;
+    background: #ea001e;
+    color: #fff;
+    font-size: 0.75rem;
+}

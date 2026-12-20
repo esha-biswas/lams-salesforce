@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Employee_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Employee_ID__c</fields>
+    <fields>Department__c</fields>
+    <fields>Employee_Status__c</fields>
+    <fields>Manager__c</fields>
+    <fields>Email__c</fields>
+    <label>Employee Compact</label>
+</CompactLayout>

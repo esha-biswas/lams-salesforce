@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitted_Attendance_Locked</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()), 
+PRIORVALUE(Submitted__c), 
+NOT($Permission.Edit_Attendance))</errorConditionFormula>
+    <errorMessage>Submitted attendance can 
+only be changed by HR.</errorMessage>
+</ValidationRule>

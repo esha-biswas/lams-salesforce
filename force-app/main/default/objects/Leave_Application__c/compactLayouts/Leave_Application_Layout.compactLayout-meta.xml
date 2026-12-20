@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leave_Application_Layout</fullName>
+    <fields>Leave_Application_Number__c</fields>
+    <fields>Employee__c</fields>
+    <fields>Leave_Type__c</fields>
+    <fields>Status__c</fields>
+    <fields>Leave_Duration__c</fields>
+    <label>Leave Application Layout</label>
+</CompactLayout>

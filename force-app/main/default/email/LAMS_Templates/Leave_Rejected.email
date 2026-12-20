@@ -1,0 +1,6 @@
+Hello {!Leave_Application__c.OwnerFullName},
+
+Your leave from {!Leave_Application__c.Start_Date__c} to {!Leave_Application__c.End_Date__c} ({!Leave_Application__c.Leave_Duration__c} day(s)) has been approved.
+Manager comments: {!Leave_Application__c.Manager_Comments__c}
+
+LAMS

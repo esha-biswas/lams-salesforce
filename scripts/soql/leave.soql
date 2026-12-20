@@ -1,0 +1,5 @@
+SELECT Name, Status__c, Leave_Duration__c, Employee__r.Name, 
+Employee__r.Department__c, Employee__r.Manager__r.Name, 
+Leave_Type__r.Name FROM Leave_Application__c ORDER BY CreatedDate DESC
+
+

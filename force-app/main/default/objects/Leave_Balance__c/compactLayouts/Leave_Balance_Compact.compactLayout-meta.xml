@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leave_Balance_Compact</fullName>
+    <fields>Employee__c</fields>
+    <fields>Leave_Type__c</fields>
+    <fields>Leave_Year__c</fields>
+    <fields>Credited_Leave__c</fields>
+    <fields>Consumed_Leave__c</fields>
+    <fields>Available_Balance__c</fields>
+    <label>Leave Balance Compact</label>
+</CompactLayout>

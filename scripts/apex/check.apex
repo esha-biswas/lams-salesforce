@@ -1,0 +1,1 @@
+update [SELECT Id FROM Employee__c];

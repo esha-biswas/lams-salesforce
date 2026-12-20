@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="Team Leave Approvals" icon-name="standard:approval">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}><div class="slds-box slds-theme_error slds-m-bottom_small">{error}</div></template>
+
+            <!-- Filters -->
+            <div class="slds-grid slds-gutters slds-wrap slds-grid_vertical-align-end">
+                <div class="slds-col"><lightning-combobox label="Employee" options={employeeOptions} value={filterEmployee} onchange={handleEmployee}></lightning-combobox></div>
+                <div class="slds-col"><lightning-combobox label="Leave Type" options={typeOptions} value={filterType} onchange={handleType}></lightning-combobox></div>
+                <div class="slds-col"><lightning-input type="date" label="On date" value={filterDate} onchange={handleDate}></lightning-input></div>
+                <div class="slds-col slds-grow-none"><lightning-button label="Clear" onclick={clearFilters}></lightning-button></div>
+            </div>
+
+            <!-- Pending requests -->
+            <div class="slds-m-top_small">
+                <template lwc:if={hasRequests}>
+                    <lightning-datatable key-field="Id" data={filtered} columns={columns} hide-checkbox-column
+                        onrowaction={handleRowAction}></lightning-datatable>
+                </template>
+                <template lwc:else><p class="slds-text-color_weak">No pending requests.</p></template>
+            </div>
+
+            <!-- Request details and decision -->
+            <template lwc:if={selected}>
+                <div class="slds-box slds-m-top_small">
+                    <h2 class="slds-text-heading_small">{selected.Leave_Application_Number__c} · {selected.employee}</h2>
+                    <p><b>Leave type:</b> {selected.type} ({selected.Leave_Duration_Type__c})</p>
+                    <p><b>Dates:</b> {selected.Start_Date__c} to {selected.End_Date__c} · <b>Days:</b> {selected.Leave_Duration__c}</p>
+                    <p><b>Reason:</b> {selected.Reason_For_Leave__c}</p>
+                    <lightning-textarea class="slds-m-top_x-small" label="Manager Comments (required to reject)" value={comments}
+                        onchange={handleComments}></lightning-textarea>
+                    <div class="slds-m-top_x-small">
+                        <lightning-button variant="success" label="Approve" onclick={approve} disabled={busy}></lightning-button>
+                        <lightning-button class="slds-m-left_x-small" variant="destructive" label="Reject" onclick={reject} disabled={busy}></lightning-button>
+                        <lightning-button class="slds-m-left_x-small" label="Close" onclick={closeDetails}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Team leave calendar -->
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-top_medium">
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous month" onclick={prevMonth}></lightning-button-icon>
+                <h2 class="slds-text-heading_small">Team leave calendar · {monthLabel}</h2>
+                <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next month" onclick={nextMonth}></lightning-button-icon>
+            </div>
+            <div class="grid slds-m-top_x-small">
+                <template for:each={weekdays} for:item="w">
+                    <div key={w} class="head">{w}</div>
+                </template>
+                <template for:each={calendarCells} for:item="c">
+                    <div key={c.key} class={c.cls}>
+                        <div class="day">{c.day}</div>
+                        <template for:each={c.items} for:item="i">
+                            <div key={i.key} class={i.cls}>{i.name}</div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <p class="slds-text-body_small slds-m-top_x-small">
+                <span class="chip approved">Approved</span> <span class="chip pending">Pending</span>
+            </p>
+        </div>
+    </lightning-card>
+</template>

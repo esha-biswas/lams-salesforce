@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manager_Must_Be_Active</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Manager__c)),
+  TEXT(Manager__r.Employee_Status__c) = &quot;Inactive&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Manager__c</errorDisplayField>
+    <errorMessage>The selected manager is Inactive. Please choose an active manager.</errorMessage>
+</ValidationRule>

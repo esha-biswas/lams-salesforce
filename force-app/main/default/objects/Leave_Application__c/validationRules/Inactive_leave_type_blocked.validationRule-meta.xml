@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inactive_leave_type_blocked</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(Leave_Type__r.Active_Inactive__c)</errorConditionFormula>
+    <errorDisplayField>Leave_Type__c</errorDisplayField>
+    <errorMessage>Inactive leave type blocked</errorMessage>
+</ValidationRule>

@@ -1,0 +1,57 @@
+<template>
+    <lightning-card title="Apply for Leave" icon-name="standard:event">
+        <div class="slds-p-horizontal_medium">
+            <lightning-combobox label="Leave Type" placeholder="Select a leave type" options={typeOptions}
+                value={typeId} onchange={handleType} required></lightning-combobox>
+
+            <div class="slds-grid slds-gutters slds-m-top_small">
+                <div class="slds-col">
+                    <lightning-input type="date" label="Start Date" value={startDate} min={today} onchange={handleStart} required></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="date" label="End Date" value={endDate} min={startDate} onchange={handleEnd}
+                         required></lightning-input>
+                </div>
+            </div>
+
+            <lightning-radio-group class="slds-m-top_small" label="Duration Type" type="button" options={durationOptions}
+                value={durationType} onchange={handleDuration}></lightning-radio-group>
+
+            <div class="slds-box slds-theme_shade slds-m-top_small">
+                <p><b>Calculated duration:</b> {preview.duration} day(s) (weekends and holidays excluded)</p>
+                <template lwc:if={hasBalanceInfo}>
+                    <p><b>Available balance:</b> {preview.available} day(s), of which {preview.pending} reserved by pending requests</p>
+                    <p><b>You can apply for:</b> {remaining} day(s)</p>
+                </template>
+                <template lwc:if={isUnpaid}>
+                    <p>Unpaid leave: not limited by a balance.</p>
+                </template>
+            </div>
+
+            <lightning-textarea class="slds-m-top_small" label="Reason for Leave" value={reason} onchange={handleReason}
+                max-length="2000" required></lightning-textarea>
+
+            <lightning-file-upload class="slds-m-top_small" label="Supporting Document (optional)" accept={acceptedFormats}
+                onuploadfinished={handleUpload} multiple></lightning-file-upload>
+            <template for:each={files} for:item="f">
+                <lightning-pill key={f.id} label={f.name} name={f.id} onremove={handleRemoveFile}></lightning-pill>
+            </template>
+
+            <template lwc:if={showProblems}>
+                <div class="slds-box slds-theme_warning slds-m-top_small">
+                    <template for:each={problems} for:item="p">
+                        <p key={p}>{p}</p>
+                    </template>
+                </div>
+            </template>
+            <template lwc:if={serverError}>
+                <div class="slds-box slds-theme_error slds-m-top_small">{serverError}</div>
+            </template>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button class="slds-m-left_small" variant="brand" label="Submit" onclick={handleSubmit}
+                disabled={saving}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

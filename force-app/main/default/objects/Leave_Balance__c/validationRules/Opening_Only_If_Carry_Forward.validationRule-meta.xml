@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opening_Only_If_Carry_Forward</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  Opening_Balance__c &gt; 0,
+  NOT(Leave_Type__r.Carry_Forward_Allowed__c)
+)</errorConditionFormula>
+    <errorDisplayField>Opening_Balance__c</errorDisplayField>
+    <errorMessage>Opening balance is only allowed for leave types that permit carry forward.</errorMessage>
+</ValidationRule>

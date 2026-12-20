@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Correction_Reason_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()), 
+PRIORVALUE(Submitted__c), 
+$Permission.Edit_Attendance, 
+NOT(ISCHANGED(Correction_Reason__c)))</errorConditionFormula>
+    <errorDisplayField>Correction_Reason__c</errorDisplayField>
+    <errorMessage>Enter a new correction 
+reason when changing 
+submitted attendance.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Holiday_Not_On_Weekend</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+  MOD(Holiday_Date__c - DATE(1900,1,7), 7) = 0,
+  MOD(Holiday_Date__c - DATE(1900,1,7), 7) = 6
+)</errorConditionFormula>
+    <errorDisplayField>Holiday_Date__c</errorDisplayField>
+    <errorMessage>Holiday date falls on a weekend. Please choose a weekday.</errorMessage>
+</ValidationRule>

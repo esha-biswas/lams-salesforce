@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Leave_Needs_Entitlement</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Is_Paid__c, ISBLANK(Annual_Entitlement__c))</errorConditionFormula>
+    <errorDisplayField>Annual_Entitlement__c</errorDisplayField>
+    <errorMessage>Annual Entitlement is required for paid leave types.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Within_Entitlement</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  Leave_Type__r.Is_Paid__c,
+  Credited_Leave__c &gt; Leave_Type__r.Annual_Entitlement__c
+)</errorConditionFormula>
+    <errorDisplayField>Credited_Leave__c</errorDisplayField>
+    <errorMessage>Credited leave cannot exceed the annual entitlement for this leave type.</errorMessage>
+</ValidationRule>

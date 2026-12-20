@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="My Leave Dashboard" icon-name="standard:avatar">
+        <lightning-button slot="actions" variant="brand" label="Apply for Leave" onclick={openForm}></lightning-button>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={loading}><lightning-spinner alternative-text="Loading"></lightning-spinner></template>
+            <template lwc:if={error}><div class="slds-box slds-theme_error">{error}</div></template>
+
+            <template lwc:if={emp}>
+                <!-- Employee details -->
+                <div class="slds-grid slds-wrap slds-box slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-3"><b>Name:</b> {emp.Name}</div>
+                    <div class="slds-col slds-size_1-of-3"><b>Employee ID:</b> {emp.Employee_ID__c}</div>
+                    <div class="slds-col slds-size_1-of-3"><b>Email:</b> {emp.Email__c}</div>
+                    <div class="slds-col slds-size_1-of-3"><b>Department:</b> {emp.Department__c}</div>
+                    <div class="slds-col slds-size_1-of-3"><b>Designation:</b> {emp.Designation__c}</div>
+                    <div class="slds-col slds-size_1-of-3"><b>Manager:</b> {managerName}</div>
+                </div>
+
+                <!-- Balance tiles -->
+                <h2 class="slds-text-heading_small slds-m-bottom_x-small">Leave balance this year</h2>
+                <div class="slds-grid slds-wrap slds-gutters_x-small">
+                    <template for:each={balances} for:item="b">
+                        <div key={b.Id} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-m-bottom_x-small">
+                            <div class="slds-box slds-text-align_center tile">
+                                <p class="slds-text-title_caps">{b.type}</p>
+                                <p class="slds-text-heading_large">{b.Available_Balance__c}</p>
+                                <p class="slds-text-body_small">Used {b.Consumed_Leave__c} of {b.Credited_Leave__c}</p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <template lwc:if={noBalances}><p class="slds-text-color_weak">No balances set up for this year.</p></template>
+
+                <!-- Applications by status -->
+                <lightning-tabset class="slds-m-top_small">
+                    <lightning-tab label={pendingLabel}>
+                        <lightning-datatable key-field="Id" data={pending} columns={columns} hide-checkbox-column></lightning-datatable>
+                    </lightning-tab>
+                    <lightning-tab label={approvedLabel}>
+                        <lightning-datatable key-field="Id" data={approved} columns={columns} hide-checkbox-column></lightning-datatable>
+                    </lightning-tab>
+                    <lightning-tab label={rejectedLabel}>
+                        <lightning-datatable key-field="Id" data={rejected} columns={columns} hide-checkbox-column></lightning-datatable>
+                    </lightning-tab>
+                    <lightning-tab label={historyLabel}>
+                        <lightning-datatable key-field="Id" data={history} columns={columns} hide-checkbox-column></lightning-datatable>
+                    </lightning-tab>
+                </lightning-tabset>
+
+                <!-- Upcoming holidays -->
+                <h2 class="slds-text-heading_small slds-m-top_medium slds-m-bottom_x-small">Upcoming holidays</h2>
+                <template lwc:if={hasHolidays}>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={holidays} for:item="h">
+                            <li key={h.Id} class="slds-item">
+                                <lightning-formatted-date-time value={h.Holiday_Date__c} year="numeric" month="short" day="2-digit"
+                                    weekday="short" time-zone="UTC"></lightning-formatted-date-time>
+                                &nbsp;·&nbsp;<b>{h.Name}</b>&nbsp;<span class="slds-text-color_weak">({h.Holiday_L__c})</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else><p class="slds-text-color_weak">No upcoming holidays.</p></template>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Leave form in a modal -->
+    <template lwc:if={showForm}>
+        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true" aria-label="Apply for Leave">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content">
+                    <c-leave-application-form onsubmitted={handleSubmitted} oncancel={closeForm}></c-leave-application-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

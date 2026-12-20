@@ -1,0 +1,71 @@
+<template>
+    <lightning-card title="My Attendance" icon-name="standard:shift">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}><div class="slds-box slds-theme_error slds-m-bottom_small">{error}</div></template>
+
+            <!-- Today -->
+            <div class="slds-box">
+                <p class="slds-text-title_caps">Today</p>
+                <p class="slds-text-heading_medium">{statusText}</p>
+                <template lwc:if={rec}>
+                    <p>Check-in:
+                        <lightning-formatted-date-time value={rec.Check_in_Time__c} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                        · Check-out:
+                        <lightning-formatted-date-time value={rec.Check_out_Time__c} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                        · Working hours: <b>{todayHours}</b>
+                    </p>
+                    <template lwc:if={shortDay}>
+                        <p class="slds-text-color_error">Working hours are below the minimum. HR will review this day.</p>
+                    </template>
+                </template>
+                <div class="slds-grid slds-grid_vertical-align-end slds-gutters slds-m-top_small">
+                    <template lwc:if={canCheckIn}>
+                        <div class="slds-col slds-grow-none">
+                            <lightning-radio-group label="Working from" type="button" options={modeOptions} value={mode}
+                                onchange={handleMode}></lightning-radio-group>
+                        </div>
+                    </template>
+                    <div class="slds-col slds-grow-none">
+                        <lightning-button variant="brand" label="Check In" onclick={doCheckIn} disabled={checkInDisabled}></lightning-button>
+                        <lightning-button class="slds-m-left_x-small" label="Check Out" onclick={doCheckOut} disabled={checkOutDisabled}></lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly summary -->
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-top_medium">
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous month" onclick={prevMonth}></lightning-button-icon>
+                <h2 class="slds-text-heading_small">Monthly summary · {monthLabel} · {totalHours} hours</h2>
+                <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next month" onclick={nextMonth}></lightning-button-icon>
+            </div>
+            <div class="slds-grid slds-wrap slds-m-top_x-small">
+                <template for:each={summary} for:item="s">
+                    <div key={s.label} class="slds-col slds-size_1-of-4 slds-p-around_xx-small">
+                        <div class="slds-box slds-box_x-small slds-text-align_center">
+                            <p class="slds-text-heading_medium">{s.count}</p>
+                            <p class="slds-text-body_small">{s.label}</p>
+                        </div>
+                    </div>
+                </template>
+                <div class="slds-col slds-size_1-of-4 slds-p-around_xx-small">
+                    <div class="slds-box slds-box_x-small slds-text-align_center missing-box">
+                        <p class="slds-text-heading_medium">{missingCount}</p>
+                        <p class="slds-text-body_small">Missing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Missing entries highlighted -->
+            <template lwc:if={hasMissing}>
+                <p class="slds-m-top_small slds-text-color_error"><b>Working days with no attendance:</b></p>
+                <template for:each={missing} for:item="d">
+                    <span key={d} class="missing-day">
+                        <lightning-formatted-date-time value={d} day="2-digit" month="short" weekday="short" time-zone="UTC"></lightning-formatted-date-time>
+                    </span>
+                </template>
+            </template>
+
+            <lightning-datatable class="slds-m-top_small" key-field="Id" data={records} columns={columns} hide-checkbox-column></lightning-datatable>
+        </div>
+    </lightning-card>
+</template>
