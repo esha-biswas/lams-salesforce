@@ -55,21 +55,22 @@
         <name>PermissionSetGroup</name>
     </types>
     <types>
-        <members>Edit_Attendance</members>
-        <members>Cancel_Approved_Leave</members>
-        <name>CustomPermission</name>
-    </types>
+    <members>Edit_Attendance</members>
+    <members>Cancel_Approved_Leave</members>
+    <members>Edit_Approved_Leave</members>
+    <name>CustomPermission</name>
+</types>
     <types>
         <!-- Object.ProcessName: copy the exact API name from Setup > Approval Processes -->
         <members>Leave_Application__c.Leave_Manager_Approval</members>
         <name>ApprovalProcess</name>
     </types>
     <types>
-    <members>LAMS_Notify_Employee_on_Decision_2</members>
-    <members>LAMS_Notify_Manager_on_New_Leave_Request</members>
+    <members>Employee_Set_Owner_to_Linked_User</members>
+    <members>Leave_Balance_Set_Unique_Key</members>
     <members>LAMS_Remind_Manager_of_Pending_Approvals</members>
     <name>Flow</name>
-    </types>
+</types>
     <types>
         <members>Employee__c</members>
         <members>Leave_Type__c</members>
@@ -83,11 +84,17 @@
         <name>CustomTab</name>
     </types>
     <types>
-        <members>My_Leave</members>
-        <members>Team_Approvals</members>
-        <members>My_Attendance</members>
-        <name>FlexiPage</name>
-    </types>
+    <members>My_Leave</members>
+    <members>Team_Approvals</members>
+    <members>My_Attendance</members>
+    <members>Employee_Record_Page</members>
+    <members>Leave_Application_Record_Page</members>
+    <members>Leave_Balance_Record_Page</members>
+    <members>Leave_Type_Record_Page</members>
+    <members>Holiday_Record_Page</members>
+    <members>Leave_Attendance_Management_System_UtilityBar</members>
+    <name>FlexiPage</name>
+</types>
     <types>
         <members>Leave_Attendance_Management_System</members>
         <name>CustomApplication</name>
@@ -103,12 +110,19 @@
         <name>Layout</name>
     </types>
     <types>
-        <members>Leave_Application__c.Leave_Approved</members>
-        <members>Leave_Application__c.Leave_Rejected</members>
-        
-        <members>Leave_Application__c.Leave_Pending_Reminder</members>
-        <name>WorkflowAlert</name>
-    </types>
+    <members>Leave_Application__c</members>
+    <name>Workflow</name>
+</types>
+
+    <types>
+    <members>Region</members>
+    <name>GlobalValueSet</name>
+</types>
+<types>
+    <members>Employee__c</members>
+    <members>Leave_Application__c</members>
+    <name>SharingRules</name>
+</types>
     <types>
         <members>LAMS_Templates</members>
         <members>LAMS_Templates/Leave_Approved</members>
@@ -117,6 +131,10 @@
         <members>LAMS_Templates/Leave_Pending_Reminder</members>
         <name>EmailTemplate</name>
     </types>
+    <types>
+    <members>Employees_with_Leave_Balances</members>
+    <name>ReportType</name>
+</types>
     <types>
         <!-- folder first, then each report: Folder/Report_Unique_Name (check names in each report's Properties) -->
         <members>LAMS_Reports</members>

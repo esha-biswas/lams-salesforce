@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>US</fullName>
+        <default>false</default>
+        <label>US</label>
+    </customValue>
+    <customValue>
+        <fullName>All Locations</fullName>
+        <default>false</default>
+        <label>All Locations</label>
+    </customValue>
+    <customValue>
+        <fullName>Kolkata</fullName>
+        <default>false</default>
+        <label>Kolkata</label>
+    </customValue>
+    <customValue>
+        <fullName>Mumbai</fullName>
+        <default>false</default>
+        <label>Mumbai</label>
+    </customValue>
+    <customValue>
+        <fullName>Bengaluru</fullName>
+        <default>false</default>
+        <label>Bengaluru</label>
+    </customValue>
+    <customValue>
+        <fullName>Chennai</fullName>
+        <default>false</default>
+        <label>Chennai</label>
+    </customValue>
+    <customValue>
+        <fullName>Canada</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Canada</label>
+    </customValue>
+    <customValue>
+        <fullName>LATAM</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>LATAM</label>
+    </customValue>
+    <customValue>
+        <fullName>EMEA</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>EMEA</label>
+    </customValue>
+    <customValue>
+        <fullName>APAC</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>APAC</label>
+    </customValue>
+    <description>For use in region fields throughout AW’s org.</description>
+    <masterLabel>Region</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

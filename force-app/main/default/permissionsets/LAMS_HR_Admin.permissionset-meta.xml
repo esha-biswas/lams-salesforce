@@ -85,6 +85,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Employee__c.Employee_ID__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Employee__c.Employee_Status__c</field>
         <readable>true</readable>
@@ -140,6 +145,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Leave_Application__c.Leave_Application_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Leave_Application__c.Leave_Duration_Type__c</field>
         <readable>true</readable>
@@ -165,6 +175,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Leave_Application__c.Manager__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Leave_Application__c.Reason_For_Leave__c</field>
         <readable>true</readable>
@@ -175,6 +190,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Leave_Balance__c.Available_Balance__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Leave_Balance__c.Consumed_Leave__c</field>
         <readable>true</readable>
@@ -182,6 +202,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Leave_Balance__c.Credited_Leave__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Leave_Balance__c.Employee_Department__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

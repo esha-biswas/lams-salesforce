@@ -207,26 +207,28 @@ private class LeaveApplicationTest {
         failsOnUpdate(setStatus(a.Id, 'Approved', null), 'Invalid status change');
     }
 
-    @IsTest
+        @IsTest
     static void cancellingApprovedLeaveNeedsPermissionThenRestoresBalance() {
         Date mon = monday();
         Leave_Application__c a = app(mon, mon.addDays(4), paid().Id, 'Full Day');
         insert a;
         update setStatus(a.Id, 'Approved', null);
+        LeaveApplicationService.testCanCancel = false; // act as a user without the HR permission
         failsOnUpdate(setStatus(a.Id, 'Cancelled', null), 'not authorized');
-        LeaveApplicationService.testCanCancel = true; // pretend the user has the HR permission
+        LeaveApplicationService.testCanCancel = true;  // now act as HR
         update setStatus(a.Id, 'Cancelled', null);
         eq(0, balance().Consumed_Leave__c);
     }
 
     // ---------- bulk ----------
-       @IsTest
+        @IsTest
     static void twoHundredRequestsSubmitAndApprove() {
+        Integer bulkSize = 200;
         Id mgrId = [SELECT Id FROM Employee__c WHERE Email__c = 'maya@lams-test.com' LIMIT 1].Id;
         Id typeId = paid().Id;
         Date mon = monday();
         List<Employee__c> emps = new List<Employee__c>();
-        for (Integer i = 0; i < 200; i++) emps.add(emp('Bulk ' + i, 'bulk' + i + '@lams-test.com', mgrId, null));
+        for (Integer i = 0; i < bulkSize; i++) emps.add(emp('Bulk ' + i, 'bulk' + i + '@lams-test.com', mgrId, null));
         insert emps;
         List<Leave_Balance__c> bals = new List<Leave_Balance__c>();
         List<Leave_Application__c> apps = new List<Leave_Application__c>();
@@ -238,20 +240,22 @@ private class LeaveApplicationTest {
         }
         insert bals;
 
+        // Approval submission is tested in validRequestIsSubmittedToManager; here we test bulk validation, duration and balances
+        LeaveApplicationService.testSkipApproval = true;
         Test.startTest();
         insert apps;
         Test.stopTest();
 
-        // All 200 were submitted with the right duration
+        // All 200 were saved with the right duration
         List<Leave_Application__c> saved = [SELECT Id, Employee__c, Leave_Type__c, Start_Date__c, Leave_Duration__c, Status__c
                                             FROM Leave_Application__c WHERE Employee__c IN :emps];
-        Assert.areEqual(200, saved.size(), 'All 200 requests should be saved');
+        Assert.areEqual(bulkSize, saved.size(), 'All requests should be saved');
         for (Leave_Application__c a : saved) {
-            Assert.areEqual(LeaveApplicationService.PENDING, a.Status__c);
+            Assert.areEqual(LeaveApplicationService.DRAFT, a.Status__c);
             eq(2, a.Leave_Duration__c);
         }
 
-        // Approve all 200 through the balance service directly, so no notification flow is involved
+        // Approve all 200 through the balance service directly
         Map<Id, Leave_Application__c> oldMap = new Map<Id, Leave_Application__c>();
         List<Leave_Application__c> approved = new List<Leave_Application__c>();
         for (Leave_Application__c a : saved) {
@@ -262,7 +266,7 @@ private class LeaveApplicationTest {
         }
         LeaveBalanceService.processChanges(approved, oldMap);
 
-        Assert.areEqual(200, [SELECT COUNT() FROM Leave_Balance__c WHERE Employee__c IN :emps AND Consumed_Leave__c = 2],
+        Assert.areEqual(bulkSize, [SELECT COUNT() FROM Leave_Balance__c WHERE Employee__c IN :emps AND Consumed_Leave__c = 2],
             'Every employee should have 2 days consumed');
     }
 

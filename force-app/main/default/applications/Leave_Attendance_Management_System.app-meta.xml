@@ -74,8 +74,7 @@
     </actionOverrides>
     <brand>
         <headerColor>#F4F09F</headerColor>
-        <logo>X11827113</logo>
-        <logoVersion>1</logoVersion>
+        
         <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
     </brand>
     <formFactors>Small</formFactors>

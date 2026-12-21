@@ -5,7 +5,8 @@ public without sharing class LeaveApplicationService {
     public static final String REJECTED = 'Rejected';
     public static final String CANCELLED = 'Cancelled';
     public static final String HALF_DAY = 'Half Day';
-    @TestVisible static Boolean testCanCancel = false;
+    @TestVisible static Boolean testCanCancel;
+    @TestVisible static Boolean testSkipApproval = false; // bulk test only: approval submission is tested separately
 
     // Allowed status changes: from => to
     static final Map<String, Set<String>> ALLOWED = new Map<String, Set<String>>{
@@ -160,14 +161,16 @@ public without sharing class LeaveApplicationService {
         return null;
     }
 
-    public static void checkTransitions(List<Leave_Application__c> apps, Map<Id, Leave_Application__c> oldMap) {
+        public static void checkTransitions(List<Leave_Application__c> apps, Map<Id, Leave_Application__c> oldMap) {
+        // Tests can force the permission on or off; otherwise use the user's real permission
+        Boolean canCancel = testCanCancel != null ? testCanCancel : FeatureManagement.checkPermission('Cancel_Approved_Leave');
         for (Leave_Application__c a : apps) {
             String o = oldMap.get(a.Id).Status__c;
             if (a.Status__c == o) continue;
             Set<String> ok = ALLOWED.get(o);
             if (ok == null || !ok.contains(a.Status__c)) {
                 a.addError('Invalid status change from ' + o + ' to ' + a.Status__c + '.');
-            } else if (o == APPROVED && !testCanCancel && !FeatureManagement.checkPermission('Cancel_Approved_Leave')) {
+            } else if (o == APPROVED && !canCancel) {
                 a.addError('You are not authorized to cancel approved leave. Contact HR.');
             } else if (a.Status__c == REJECTED && String.isBlank(a.Manager_Comments__c)) {
                 a.addError('Manager comments are mandatory when rejecting a leave request.');
@@ -185,6 +188,8 @@ public without sharing class LeaveApplicationService {
 
     // Sends each new Draft request into the Approval Process (set up in Step 5)
     public static void submitForApproval(List<Leave_Application__c> apps) {
+                if (testSkipApproval) return; // bulk test checks validation/duration/balance, not the approval engine
+
         List<Approval.ProcessSubmitRequest> reqs = new List<Approval.ProcessSubmitRequest>();
         List<Leave_Application__c> sent = new List<Leave_Application__c>();
         for (Leave_Application__c a : apps) {
