@@ -1,56 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Send_Email_Action_1</name>
-        <label>Send Email Action 1</label>
+        <name>Send_Email_Leave_Pending_Reminder</name>
+        <label>Send Email: Leave Pending Reminder</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <actionName>emailSimple</actionName>
-        <actionType>emailSimple</actionType>
+        <actionName>Leave_Application__c.Leave_Pending_Reminder</actionName>
+        <actionType>emailAlert</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
-            <name>recipientAddresses</name>
-            <value/>
-        </inputParameters>
-        <inputParameters>
-            <name>senderType</name>
+            <name>SObjectRowId</name>
             <value>
-                <stringValue>OrgWideEmailAddress</stringValue>
+                <elementReference>$Record.Id</elementReference>
             </value>
         </inputParameters>
-        <inputParameters>
-            <name>senderAddress</name>
-            <value>
-                <stringValue>eshabiswas000@gmail.com</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>composeEmailContent</name>
-            <value>
-                <stringValue>True</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>emailSubject</name>
-            <value>
-                <stringValue>Reminder: leave request pending your approval</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>emailBody</name>
-            <value>
-                <stringValue>Request {!$Record.Name} from {!$Record.Employee__r.Name} has been waiting for more than 2 days.</stringValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>sendRichBody</name>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputParameters>
-        <nameSegment>emailSimple</nameSegment>
+        <nameSegment>Leave_Application__c.Leave_Pending_Reminder</nameSegment>
         <offset>0</offset>
-        <versionString>3.0.1</versionString>
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <decisions>
@@ -70,7 +35,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Send_Email_Action_1</targetReference>
+                <targetReference>Send_Email_Leave_Pending_Reminder</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -79,7 +44,7 @@
     <formulas>
         <name>TwoDaysAgo</name>
         <dataType>DateTime</dataType>
-        <expression>NOW()</expression>
+        <expression>NOW() - 2</expression>
     </formulas>
     <interviewLabel>LAMS Remind Manager of Pending Approvals {!$Flow.CurrentDateTime}</interviewLabel>
     <label>LAMS Remind Manager of Pending Approvals</label>
@@ -121,10 +86,10 @@
             <dayOfMonthToRun>0</dayOfMonthToRun>
             <frequency>Daily</frequency>
             <frequencyNumber>0</frequencyNumber>
-            <startDate>2026-12-08</startDate>
-            <startTime>10:30:00.000Z</startTime>
+            <startDate>2026-12-04</startDate>
+            <startTime>17:15:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
 </Flow>

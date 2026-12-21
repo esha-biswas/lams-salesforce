@@ -11,6 +11,17 @@
         <template>LAMS_Templates/Leave_Approved</template>
     </alerts>
     <alerts>
+        <fullName>Leave_Pending_Reminder</fullName>
+        <description>Leave Pending Reminder</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Manager_User__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>LAMS_Templates/Leave_Pending_Reminder</template>
+    </alerts>
+    <alerts>
         <fullName>Leave_Rejected</fullName>
         <description>Leave Rejected</description>
         <protected>false</protected>

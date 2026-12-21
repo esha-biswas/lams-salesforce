@@ -1,0 +1,13 @@
+Hello,
+
+{!Leave_Application__c.Employee__c} has applied for leave.
+
+Leave Type: {!Leave_Application__c.Leave_Type__c}
+From: {!Leave_Application__c.Start_Date__c}
+To: {!Leave_Application__c.End_Date__c}
+Reason: {!Leave_Application__c.Reason_For_Leave__c}
+
+Please review it in the Team Approvals tab, or open it here:
+{!ApprovalRequest.Internal_URL}
+
+LAMS

@@ -105,12 +105,16 @@
     <types>
         <members>Leave_Application__c.Leave_Approved</members>
         <members>Leave_Application__c.Leave_Rejected</members>
+        
+        <members>Leave_Application__c.Leave_Pending_Reminder</members>
         <name>WorkflowAlert</name>
     </types>
     <types>
         <members>LAMS_Templates</members>
         <members>LAMS_Templates/Leave_Approved</members>
         <members>LAMS_Templates/Leave_Rejected</members>
+        <members>LAMS_Templates/Leave_Request_Submitted</members>
+        <members>LAMS_Templates/Leave_Pending_Reminder</members>
         <name>EmailTemplate</name>
     </types>
     <types>

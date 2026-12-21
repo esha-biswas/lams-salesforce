@@ -24,6 +24,7 @@
         <label>Manager Approval</label>
         <name>Manager_Approval</name>
     </approvalStep>
+    <emailTemplate>LAMS_Templates/Leave_Request_Submitted</emailTemplate>
     <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
     <entryCriteria>
         <criteriaItems>
